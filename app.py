@@ -19,7 +19,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 BASE_DIR = Path(__file__).resolve().parent
-STATIC_DIR = BASE_DIR / "static"
+STATIC_DIR = BASE_DIR / "static" if (BASE_DIR / "static" / "index.html").is_file() else BASE_DIR
 SQLITE_PATH = BASE_DIR / "phishing_awareness.db"
 
 SESSIONS: dict[str, dict] = {}
