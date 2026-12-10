@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Awareness and Training System</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header id="topbar" class="topbar hidden">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/logo.jpg" alt="Company Logo" class="brand-logo sm" />
+        <span class="brand-title">Phishing Awareness and Training System</span>
+      </div>
+      <div class="user-controls">
+        <span id="user-label" class="user-label"></span>
+        <button id="logout-btn" class="btn btn-outline-light btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <nav id="desktop-nav" class="desktop-nav"></nav>
+  </header>
+
+  <main id="app-root" class="container">
+    <!-- Login View -->
+    <section id="login-view" class="login-wrapper">
+      <div class="card login-card">
+        <div class="login-header">
+          <img src="/logo.jpg" alt="Company Logo" class="brand-logo lg" />
+          <h1>Phishing Awareness &amp; Training</h1>
+          <p class="muted">Sign in with your organization email and password</p>
+        </div>
+        <div id="referral-banner" class="alert alert-info hidden"></div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input id="login-email" type="email" placeholder="bsmith@org.com or admin@org.com" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="Enter password (demo: password123)" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+          <div id="login-error" class="alert alert-error hidden"></div>
+        </form>
+        
+      </div>
+    </section>
+
+    <!-- Dynamic Workspace View -->
+    <section id="workspace-view" class="hidden"></section>
+  </main>
+
+  <!-- Mobile Bottom Tab Bar (Employees on Mobile) -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav hidden"></nav>
+
+  <script src="/app.js"></script>
+</body>
+</html>

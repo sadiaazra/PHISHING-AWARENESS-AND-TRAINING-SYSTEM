@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: phishing-awareness-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 app.py --sqlite
+    envVars:
+      - key: DB_TYPE
+        value: sqlite
